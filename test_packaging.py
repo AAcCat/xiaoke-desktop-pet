@@ -45,13 +45,16 @@ class PackageTests(unittest.TestCase):
     def test_distribution_licenses(self):
         resources = set(build.resources())
         license_text = (build.ROOT / "LICENSE").read_text(encoding="utf-8")
-        self.assertIn("MIT License", license_text)
+        self.assertTrue(license_text.startswith("# PolyForm Noncommercial License 1.0.0"))
+        self.assertIn("https://polyformproject.org/licenses/noncommercial/1.0.0", license_text)
+        self.assertIn("## Noncommercial Purposes", license_text)
         self.assertEqual((self.plugin / "LICENSE").read_text(encoding="utf-8"), license_text)
         for path in (build.ROOT / "LICENSE", self.plugin / "LICENSE", build.ROOT / "docs/art-license.md"):
             self.assertIn(path, resources)
         for folder in (build.ROOT, self.plugin):
             guide = (folder / "README.md").read_text(encoding="utf-8")
-            self.assertIn("(LICENSE)", guide)
+            self.assertIn("[PolyForm Noncommercial 1.0.0](LICENSE)", guide)
+            self.assertIn("非商业使用", guide)
             self.assertIn("CC BY-NC-SA 4.0", guide)
             self.assertIn("ZipZipPipe", guide)
 

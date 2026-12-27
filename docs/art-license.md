@@ -4,7 +4,7 @@
 
 ## 适用范围
 
-本项目有权许可的美术作品和改编部分采用[知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。下列美术内容不在[代码的 MIT 许可](../LICENSE)范围内。
+本项目有权许可的美术作品和改编部分采用[知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。下列美术内容单独适用本页的美术许可。[软件许可](../LICENSE)只涵盖项目代码及相关技术文档。
 
 | 位置 | 美术内容 |
 | --- | --- |
@@ -23,8 +23,10 @@
 
 > 角色设计参考 [ZipZipPipe《大AI和小AI们》](https://www.bilibili.com/video/BV1tE9XBbErS/)。[AAcCat 的小克桌宠项目](https://github.com/AAcCat/xiaoke-desktop-pet)制作了坐姿拆层、动画和表情贴纸。项目美术改编采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。
 
-## 商用代码时
+## 商业使用
 
-MIT 允许商业使用本项目代码。若要将代码用于商业产品，请移除或替换受非商业许可约束的美术，或另行取得相应授权。检查程序包中的图片、插件贴纸和预览图时，也请检查构建时嵌入可执行文件的 `art/xiaoke.ico`。仅删除发行目录里的图标文件无法替换已嵌入 EXE 的图标。
+本美术许可不授予商业使用权。若要将作品用于商业产品，请先向相应权利人取得授权。请留意 `art/xiaoke.ico` 会在构建时嵌入可执行文件，删除旁边的图片不会移除已嵌入的图标。
+
+移除或替换美术不会改变桌宠及插件代码的[非商业许可条件](../LICENSE)。使用此前已获授权的代码时，请遵守相应版本的许可。
 
 本声明仅适用于发布方有权授权的贡献。原角色设计、商标和第三方素材的权利归各自权利人。项目为独立同人创作，不代表 Anthropic，也不暗示原作者或品牌方为本项目背书。

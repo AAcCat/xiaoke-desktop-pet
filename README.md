@@ -4,7 +4,7 @@
 
 小克平时坐在桌上看书，偶尔翻页、点脚、打个盹。你发来消息，她会抬头听，等回复时会思考，再带着表情把话说完。可以接 QQ 私聊或本机 Agent，也可以离线看动画。
 
-桌宠和桥接插件的代码采用 [MIT](LICENSE)，可商用。小克[角色美术](docs/art-license.md)仅供非商业使用。
+**非商业使用** · [桌宠和插件代码许可](LICENSE) · [美术许可与署名](docs/art-license.md)
 
 ## 先选下载包
 
@@ -58,12 +58,16 @@
 
 ## 许可与署名
 
-| 内容 | 适用许可 |
+本项目面向非商业使用。个人可以按相应许可学习、修改和分享。商业用途请先取得所需授权。
+
+| 内容 | 许可 |
 | --- | --- |
-| 桌宠、AstrBot 桥接插件的项目代码、构建脚本、测试和配套技术文档 | [MIT](LICENSE) · 可商用、修改、再分发。分发副本或实质性部分时，请保留版权声明和许可文本。 |
-| 立绘、动画、口型贴片、气泡、图标、头像、表情贴纸及 PSD 中的项目美术贡献 | [CC BY-NC-SA 4.0](docs/art-license.md) · 署名、非商业性使用、相同方式共享。 |
-| 独立制作分支的动画制作工具 | [PolyForm Noncommercial 1.0.0](https://github.com/AAcCat/xiaoke-desktop-pet/blob/artkit-r21.1-nc/LICENSE-TOOLS.md) · 按工具的非商业许可使用。 |
+| 桌宠与 AstrBot 桥接插件的项目代码、构建脚本、测试和配套技术文档 | [PolyForm Noncommercial 1.0.0](LICENSE) |
+| [动画制作工具](https://github.com/AAcCat/xiaoke-desktop-pet/tree/artkit-r21.1-nc) | [PolyForm Noncommercial 1.0.0](https://github.com/AAcCat/xiaoke-desktop-pet/blob/artkit-r21.1-nc/LICENSE-TOOLS.md) |
+| 角色立绘、动画、图标、表情贴纸和 PSD 等项目美术改编 | [CC BY-NC-SA 4.0](docs/art-license.md) · 署名、非商业性使用、相同方式共享 |
 
-角色设计参考 [ZipZipPipe《大AI和小AI们》](https://www.bilibili.com/video/BV1tE9XBbErS/)。AAcCat 的小克桌宠项目制作了坐姿分层、动画和贴纸。商业项目复用代码时，请移除或替换受限美术，或另行取得授权。范围和署名示例见[美术使用说明](docs/art-license.md)。
+**代码**　Copyright © 2026 AAcCat。分发代码或修改版时，请随附许可全文或[官方许可链接](https://polyformproject.org/licenses/noncommercial/1.0.0)，并保留许可要求传递的通知。特定组织的使用规则见许可原文。第三方依赖沿用各自的许可。
 
-MIT 授权也适用于 `r21.1` 中相同的项目代码。第三方依赖保留各自的许可。原角色设计和品牌标识的权利归各自权利人，本项目与 Anthropic 无官方隶属或背书关系。
+**美术**　角色设计参考 [ZipZipPipe《大AI和小AI们》](https://www.bilibili.com/video/BV1tE9XBbErS/)。小克桌宠项目进行了坐姿拆层、动作和表情制作。请按[美术使用说明](docs/art-license.md)署名和标注改动。原角色设计及品牌标识的权利归各自权利人。本项目与 Anthropic 无官方隶属或背书关系。
+
+**历史版本**　本次变更不撤销依据[旧版 MIT 声明](https://github.com/AAcCat/xiaoke-desktop-pet/blob/d28d8fe497cbd3b9bf64bb9266274bdea26bae02/README.md#许可与署名)已取得的代码使用权。该声明也涵盖 `r21.1` 中相同的项目代码，未授予角色美术的商业使用权。
