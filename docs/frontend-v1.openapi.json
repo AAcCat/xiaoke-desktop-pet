@@ -1,0 +1,344 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "小克副窗口接口",
+    "version": "1.0.0",
+    "description": "仅本机。使用独立副窗口口令。默认关闭，启用后默认只读。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:{port}/frontend/v1",
+      "variables": {
+        "port": {
+          "default": "18765",
+          "description": "桌宠监听端口"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "frontendToken": []
+    }
+  ],
+  "paths": {
+    "/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "发现可用动作、表情及限制",
+        "responses": {
+          "200": {
+            "description": "能力清单",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Capabilities"}
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden 或 read_only",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          },
+          "404": {
+            "description": "unknown_endpoint，功能未启用或路径不正确",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/snapshot": {
+      "get": {
+        "operationId": "getSnapshot",
+        "summary": "无消耗地读取当前窗口快照",
+        "responses": {
+          "200": {
+            "description": "当前会话及检测结果",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Snapshot"}
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden 或 read_only",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          },
+          "404": {
+            "description": "unknown_endpoint，功能未启用或路径不正确",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          },
+          "503": {
+            "description": "not_ready",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interactions": {
+      "post": {
+        "operationId": "submitInteraction",
+        "summary": "仅用户主动操作时提交，不自动重试",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/Interaction"}
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "已排队，尚未确认发送",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Queued"}
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_request",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden 或 read_only",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          },
+          "404": {
+            "description": "unknown_endpoint，功能未启用或路径不正确",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          },
+          "429": {
+            "description": "queue_full",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          },
+          "503": {
+            "description": "not_ready 或 unconfirmed",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "frontendToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Capabilities": {
+        "type": "object",
+        "required": ["status", "version", "history_limit", "text_limit", "expressions", "interactions", "actions", "modes", "note_limit"],
+        "properties": {
+          "status": {"type": "string", "enum": ["ok"]},
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "history_limit": {"type": "integer", "minimum": 0},
+          "text_limit": {"type": "integer", "minimum": 0},
+          "expressions": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "interactions": {"type": "boolean"},
+          "actions": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
+          "modes": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
+          "note_limit": {"type": "integer", "minimum": 0}
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "required": ["status", "version", "session", "name", "motion", "expression", "messages", "diagnostics", "monitor"],
+        "properties": {
+          "status": {"type": "string", "enum": ["ok"]},
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "session": {"type": "string"},
+          "name": {"type": "string"},
+          "motion": {"type": "string"},
+          "expression": {"type": "string"},
+          "messages": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/Message"},
+            "maxItems": 100
+          },
+          "diagnostics": {"$ref": "#/components/schemas/Diagnostics"},
+          "monitor": {"$ref": "#/components/schemas/Monitor"}
+        }
+      },
+      "Message": {
+        "type": "object",
+        "required": ["id", "role", "timestamp", "expression", "qq_icon", "text", "truncated"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 0},
+          "role": {"type": "string", "enum": ["user", "bot", "interaction"]},
+          "timestamp": {"type": "string"},
+          "expression": {"type": "string"},
+          "qq_icon": {"type": "boolean"},
+          "text": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "truncated": {"type": "boolean"}
+        }
+      },
+      "Diagnostics": {
+        "type": "object",
+        "required": ["posts", "matched", "bridge", "bridge_online"],
+        "properties": {
+          "posts": {"type": "integer", "minimum": 0},
+          "matched": {"type": "integer", "minimum": 0},
+          "bridge": {"type": "string"},
+          "bridge_online": {"type": "boolean"}
+        }
+      },
+      "Monitor": {
+        "type": "object",
+        "required": ["state", "running", "accounts", "log_errors", "alerts"],
+        "properties": {
+          "state": {"type": "string", "enum": ["unavailable", "invalid", "unconfigured", "paused", "stopped", "running"]},
+          "running": {"type": "boolean"},
+          "session": {"type": "string"},
+          "accounts": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/Account"}
+          },
+          "log_errors": {"type": "integer", "minimum": 0},
+          "alerts": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/Alert"},
+            "maxItems": 30
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string"},
+          "status": {"type": "string", "enum": ["checking", "online", "settings", "offline", "query_failed", "unknown", "unhealthy", "unreachable"]}
+        }
+      },
+      "Alert": {
+        "type": "object",
+        "required": ["id", "kind", "title"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 0},
+          "kind": {"type": "string", "enum": ["qr", "offline", "unreachable", "unknown", "unhealthy", "query_failed"]},
+          "title": {"type": "string"}
+        }
+      },
+      "Interaction": {
+        "type": "object",
+        "required": ["action", "consent"],
+        "properties": {
+          "action": {"type": "string", "enum": ["pat", "pinch", "hug", "kiss_cheek", "kiss_forehead", "kiss_lips", "custom"]},
+          "consent": {"type": "string", "enum": ["ask", "direct"]},
+          "custom_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "仅 custom 动作必填，单行非空"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "可选单行附言"
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "action": {"type": "string", "enum": ["custom"]}
+            },
+            "required": ["custom_text"]
+          },
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "action": {"type": "string", "enum": ["custom"]}
+                  }
+                },
+                {
+                  "required": ["custom_text"]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "Queued": {
+        "type": "object",
+        "required": ["status", "id"],
+        "properties": {
+          "status": {"type": "string", "enum": ["queued"]},
+          "id": {"type": "string"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {"type": "string", "enum": ["forbidden", "unknown_endpoint", "read_only", "invalid_request", "queue_full", "not_ready", "unconfirmed"]}
+        }
+      }
+    }
+  }
+}

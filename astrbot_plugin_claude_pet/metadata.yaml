@@ -1,0 +1,7 @@
+name: astrbot_plugin_claude_pet
+display_name: 小克桌宠桥接
+desc: 同步本机桌宠的会话活动、情绪与用户互动
+version: v0.11.2
+author: local
+support_platforms:
+  - aiocqhttp

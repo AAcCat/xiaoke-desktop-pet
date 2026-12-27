@@ -1,0 +1,15 @@
+{
+  "bot_qq": {"description": "小克 QQ 号", "type": "string", "default": ""},
+  "peer_qq": {"description": "私聊对象 QQ 号", "type": "string", "default": ""},
+  "platform_id": {"description": "小克所在 OneBot v11 适配器 ID，留空时按 BOT QQ 号匹配", "type": "string", "default": ""},
+  "port": {"description": "本机桌宠端口", "type": "int", "default": 18765},
+  "secret": {"description": "桌宠本机连接口令", "type": "string", "default": ""},
+  "emotion_mode": {
+    "description": "桌宠情绪执行方式",
+    "type": "string",
+    "default": "tool",
+    "options": ["tool", "label"],
+    "labels": ["工具执行", "标签执行"],
+    "hint": "标签执行在同一次模型回复中生成情绪和正文，由插件提取标签。工具执行通过 express_emotion 登记。"
+  }
+}

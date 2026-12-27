@@ -1,0 +1,288 @@
+{
+  "motions": {
+    "idle": {
+      "label": "待机",
+      "color": "#9da9cb",
+      "period": 3.2,
+      "amplitude": 3,
+      "frames": [
+        "art/seated_idle/base.png"
+      ]
+    },
+    "thinking": {
+      "label": "思考",
+      "color": "#f5c174",
+      "period": 1.6,
+      "amplitude": 5,
+      "frames": [
+        "art/thinking.png"
+      ]
+    },
+    "speaking": {
+      "label": "说话",
+      "color": "#ff9761",
+      "period": 0.4,
+      "amplitude": 6,
+      "frames": [
+        "art/speaking.png"
+      ]
+    },
+    "recording": {
+      "label": "记录",
+      "color": "#b6a1ff",
+      "period": 0.8,
+      "amplitude": 4,
+      "frames": [
+        "art/recording.png"
+      ]
+    },
+    "seated_thinking": {
+      "label": "思考",
+      "color": "#f5c174",
+      "period": 1.6,
+      "amplitude": 5,
+      "sequence": {
+        "directory": "art/seated_thinking",
+        "prefix": "thinking",
+        "frame_count": 100,
+        "fps": 20,
+        "extension": "webp"
+      },
+      "frames": [
+        "art/seated_idle/base.png"
+      ]
+    },
+    "seated_speaking": {
+      "label": "说话",
+      "color": "#ff9761",
+      "period": 0.4,
+      "amplitude": 6,
+      "sequence": {
+        "directory": "art/seated_speaking",
+        "prefix": "speaking",
+        "frame_count": 100,
+        "fps": 20,
+        "extension": "webp",
+        "patches": {
+          "base_prefix": "speaking_closed",
+          "file": "art/seated_speaking/mouth_patches/frames.json"
+        }
+      },
+      "frames": [
+        "art/seated_idle/base.png"
+      ]
+    },
+    "seated_speaking_closed": {
+      "label": "说话",
+      "color": "#ff9761",
+      "period": 0.4,
+      "amplitude": 6,
+      "sequence": {
+        "directory": "art/seated_speaking",
+        "prefix": "speaking_closed",
+        "frame_count": 100,
+        "fps": 20,
+        "extension": "webp"
+      },
+      "frames": [
+        "art/seated_idle/base.png"
+      ]
+    },
+    "standing_idle": {
+      "label": "待机",
+      "color": "#9da9cb",
+      "period": 3.2,
+      "amplitude": 3,
+      "frames": [
+        "art/preview/speaking-closed-2.png"
+      ]
+    },
+    "standing_recording": {
+      "label": "记录",
+      "color": "#b6a1ff",
+      "period": 0.8,
+      "amplitude": 4,
+      "frames": [
+        "art/preview/speaking-closed-2.png"
+      ]
+    },
+    "speaking_closed": {
+      "label": "说话",
+      "color": "#ff9761",
+      "period": 0.4,
+      "amplitude": 6,
+      "frames": [
+        "art/preview/speaking-closed-2.png"
+      ]
+    }
+  },
+  "activities": {
+    "thinking": {
+      "priority": 20,
+      "seconds": 180
+    },
+    "speaking": {
+      "priority": 30,
+      "seconds": 3
+    },
+    "recording": {
+      "priority": 10,
+      "seconds": 180
+    }
+  },
+  "expressions": {
+    "neutral": "自然",
+    "happy": "开心",
+    "embarrassed": "害羞",
+    "annoyed": "嫌弃",
+    "angry": "生气",
+    "scared": "害怕",
+    "sad": "难过",
+    "surprised": "惊讶",
+    "confused": "疑惑"
+  },
+  "seated_expressions": {
+    "directory": "art/seated_expressions",
+    "enter_frames": 16,
+    "speech_frames": 100,
+    "reading_fade_frames": 100,
+    "reading_fade_resume_frame": 100,
+    "fps": 20,
+    "extension": "webp"
+  },
+  "bubbles": {
+    "user_seconds": 5,
+    "bot_seconds": 10,
+    "min_display_seconds": 1,
+    "reading_chars_per_second": 18,
+    "reveal_chars_per_second": 12,
+    "speaking_tail_seconds": 1.4,
+    "auto_scroll_delay": 3,
+    "auto_scroll_pixels_per_second": 24,
+    "tail_seconds": 3
+  },
+  "seated_drag": {
+    "drag_threshold_px": 6,
+    "hold_ms": 150,
+    "grab_anchor": [136, 106],
+    "align_frames": 4,
+    "enter_anchor_y": [122, 122, 121, 119, 115, 110, 107, 106, 106, 106],
+    "enter": {
+      "directory": "art/seated_drag/enter",
+      "prefix": "drag_enter",
+      "frame_count": 10,
+      "fps": 20,
+      "extension": "webp",
+      "loop": false
+    },
+    "loop": {
+      "directory": "art/seated_drag/loop",
+      "prefix": "drag_loop",
+      "frame_count": 60,
+      "fps": 20,
+      "extension": "webp",
+      "loop": true
+    },
+    "exit": {
+      "directory": "art/seated_drag/exit",
+      "prefix": "drag_exit",
+      "frame_count": 12,
+      "fps": 20,
+      "extension": "webp",
+      "loop": false
+    }
+  },
+  "startup_enter": {
+    "directory": "art/startup_enter",
+    "prefix": "startup",
+    "frame_count": 89,
+    "fps": 20,
+    "extension": "webp",
+    "loop": false,
+    "resume_frame": 1
+  },
+  "reading_loop": {
+    "directory": "art/seated_idle/gemini",
+    "frame_count": 200,
+    "fps": 20,
+    "extension": "webp"
+  },
+  "seated_page_turn": {
+    "directory": "art/seated_page_turn",
+    "frame_count": 32,
+    "start_frame": 190,
+    "resume_frame": 22,
+    "weight": 45,
+    "fps": 20,
+    "extension": "webp"
+  },
+  "seated_idle_actions": {
+    "toe_tap": {
+      "directory": "art/seated_idle_actions/toe_tap",
+      "prefix": "toe_tap",
+      "frame_count": 100,
+      "start_frame": 0,
+      "resume_frame": 100,
+      "weight": 18,
+      "fps": 20,
+      "extension": "webp"
+    },
+    "drowsy": {
+      "directory": "art/seated_idle_actions/drowsy",
+      "prefix": "drowsy",
+      "frame_count": 100,
+      "start_frame": 0,
+      "resume_frame": 100,
+      "weight": 18,
+      "fps": 20,
+      "extension": "webp"
+    },
+    "daydream": {
+      "directory": "art/seated_idle_actions/daydream",
+      "prefix": "daydream",
+      "frame_count": 100,
+      "start_frame": 0,
+      "resume_frame": 100,
+      "weight": 18,
+      "fps": 20,
+      "extension": "webp"
+    }
+  },
+  "seated_head_up": {
+    "directory": "art/seated_head_up",
+    "frame_count": 14,
+    "fps": 20,
+    "extension": "webp"
+  },
+  "seated_thinking_enter": {
+    "directory": "art/seated_thinking_enter",
+    "frame_count": 8,
+    "fps": 20,
+    "extension": "webp",
+    "listen_seconds": 3.0,
+    "minimum_thinking_seconds": 1.0
+  },
+  "seated_head_down": {
+    "directory": "art/seated_head_down",
+    "frame_count": 14,
+    "fps": 20,
+    "extension": "webp"
+  },
+  "postures": {
+    "idle_seconds": 900,
+    "seated": {
+      "idle": "idle",
+      "thinking": "seated_thinking",
+      "speaking": "seated_speaking",
+      "speaking_closed": "seated_speaking_closed",
+      "recording": "recording"
+    },
+    "standing": {
+      "idle": "standing_idle",
+      "thinking": "thinking",
+      "speaking": "speaking",
+      "speaking_closed": "speaking_closed",
+      "recording": "standing_recording"
+    }
+  }
+}
