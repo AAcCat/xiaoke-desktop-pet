@@ -20,7 +20,8 @@ class PackageTests(unittest.TestCase):
 
     def test_plugin_contents_and_privacy(self):
         icons = "angry annoyed confused embarrassed happy sad scared surprised".split()
-        files = {"main.py", "emotion_label.py", "interactions.py", "_conf_schema.json", "metadata.yaml", "README.md"}
+        files = {"main.py", "emotion_label.py", "interactions.py", "_conf_schema.json", "metadata.yaml",
+                 "README.md", "LICENSE"}
         files.update(f"emotion_icons/{name}.png" for name in icons)
         root = self.out / "source"
         for name in files:
@@ -40,6 +41,19 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(archive.read(f"{build.PLUGIN}/{name}"), (self.plugin / name).read_bytes())
         self.assertIn(package.name, (build.ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn(package.name, (self.plugin / "README.md").read_text(encoding="utf-8"))
+
+    def test_distribution_licenses(self):
+        resources = set(build.resources())
+        license_text = (build.ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn("MIT License", license_text)
+        self.assertEqual((self.plugin / "LICENSE").read_text(encoding="utf-8"), license_text)
+        for path in (build.ROOT / "LICENSE", self.plugin / "LICENSE", build.ROOT / "docs/art-license.md"):
+            self.assertIn(path, resources)
+        for folder in (build.ROOT, self.plugin):
+            guide = (folder / "README.md").read_text(encoding="utf-8")
+            self.assertIn("(LICENSE)", guide)
+            self.assertIn("CC BY-NC-SA 4.0", guide)
+            self.assertIn("ZipZipPipe", guide)
 
     def test_preview_points_to_the_installed_launcher(self):
         import ui_panels

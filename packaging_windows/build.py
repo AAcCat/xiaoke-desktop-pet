@@ -15,7 +15,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 ASSET_LIST = ROOT / "packaging_windows" / "asset-paths.txt"
 PLUGIN = "astrbot_plugin_claude_pet"
-PLUGIN_FILES = ("_conf_schema.json", "metadata.yaml", "main.py", "interactions.py", "emotion_label.py", "README.md")
+PLUGIN_FILES = ("_conf_schema.json", "metadata.yaml", "main.py", "interactions.py", "emotion_label.py",
+                "README.md", "LICENSE")
 ICON_PREFIX = f"{PLUGIN}/emotion_icons/"
 
 
@@ -52,7 +53,8 @@ def build_plugin(output):
 
 def resources():
     for name in ("behaviors.json", "agent_link.py", "agent_client.py", "agy_interaction.py", "connection_probe.py",
-                 "README.md", "docs/windows-exe.md", "docs/agent-v1.md", "docs/frontend-v1.md", "docs/frontend-v1.openapi.json",
+                 "README.md", "LICENSE", "docs/art-license.md", "docs/windows-exe.md", "docs/agent-v1.md",
+                 "docs/frontend-v1.md", "docs/frontend-v1.openapi.json",
                  "docs/connection-diagnostics.md", "docs/conversation.md", "docs/napcat-monitor.md",
                  "docs/usage.md", "docs/animation.md"):
         yield ROOT / name

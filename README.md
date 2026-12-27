@@ -4,7 +4,7 @@
 
 小克平时坐在桌上看书，偶尔翻页、点脚、打个盹。你发来消息，她会抬头听，等回复时会思考，再带着表情把话说完。可以接 QQ 私聊或本机 Agent，也可以离线看动画。
 
-小克角色美术仅供非商业使用。详见[美术署名与使用许可](#美术署名与使用许可)。
+桌宠和桥接插件的代码采用 [MIT](LICENSE)，可商用。小克[角色美术](docs/art-license.md)仅供非商业使用。
 
 ## 先选下载包
 
@@ -56,10 +56,14 @@
 | [QQ 接收排查](docs/usage.md#qq-接收排查) · [连接诊断](docs/connection-diagnostics.md) | [副窗口接入](docs/frontend-v1.md) · [OpenAPI](docs/frontend-v1.openapi.json) |
 | [图片补取](docs/usage.md#图片) · [NapCat 掉线监控](docs/napcat-monitor.md) | [动画和资源配置](docs/animation.md) · [Windows 构建](docs/windows-exe.md) |
 
-## 美术署名与使用许可
+## 许可与署名
 
-角色设计参考 [ZipZipPipe《大AI和小AI们》](https://www.bilibili.com/video/BV1tE9XBbErS/) 中的 Claude 拟人形象。[小克桌宠项目](https://github.com/AAcCat/xiaoke-desktop-pet)由 AAcCat 发布，改编内容包括坐姿拆层、动作、表情和贴纸。
+| 内容 | 适用许可 |
+| --- | --- |
+| 桌宠、AstrBot 桥接插件的项目代码、构建脚本、测试和配套技术文档 | [MIT](LICENSE) · 可商用、修改、再分发。分发副本或实质性部分时，请保留版权声明和许可文本。 |
+| 立绘、动画、口型贴片、气泡、图标、头像、表情贴纸及 PSD 中的项目美术贡献 | [CC BY-NC-SA 4.0](docs/art-license.md) · 署名、非商业性使用、相同方式共享。 |
+| 独立制作分支的动画制作工具 | [PolyForm Noncommercial 1.0.0](https://github.com/AAcCat/xiaoke-desktop-pet/blob/artkit-r21.1-nc/LICENSE-TOOLS.md) · 按工具的非商业许可使用。 |
 
-本包内小克角色的立绘、动画帧、气泡及贴纸等美术改编内容采用[知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。可以为非商业目的使用、分享和改编这些美术内容。分享时请保留适用的署名、来源和许可链接，说明修改，并按相同方式共享条款分发改编作品。详见[完整许可条款](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en)。
+角色设计参考 [ZipZipPipe《大AI和小AI们》](https://www.bilibili.com/video/BV1tE9XBbErS/)。AAcCat 的小克桌宠项目制作了坐姿分层、动画和贴纸。商业项目复用代码时，请移除或替换受限美术，或另行取得授权。范围和署名示例见[美术使用说明](docs/art-license.md)。
 
-此许可限于项目有权授权的美术改编部分，不改变桌宠及插件代码、依赖库的许可。原角色设计和第三方标识的权利归各自权利人。本项目为独立同人创作，未获 Anthropic 官方背书。
+MIT 授权也适用于 `r21.1` 中相同的项目代码。第三方依赖保留各自的许可。原角色设计和品牌标识的权利归各自权利人，本项目与 Anthropic 无官方隶属或背书关系。
