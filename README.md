@@ -1,4 +1,4 @@
-# 小克桌宠 · r21.1
+# 小克桌宠 · r21.2
 
 <img src="art/seated_idle/gemini/idle_0000.webp" alt="小克坐在桌上看书" width="160" align="right">
 
@@ -6,13 +6,17 @@
 
 **非商业使用** · [桌宠和插件代码许可](LICENSE) · [美术许可与署名](docs/art-license.md)
 
-## 先选下载包
+## 下载与更新
+
+**[下载 Windows x64 便携版](https://github.com/AAcCat/xiaoke-desktop-pet/releases/download/r21.2/Xiaoke-r21.2-Windows-x64.zip)** · [更新说明与校验文件](https://github.com/AAcCat/xiaoke-desktop-pet/releases/tag/r21.2)
+
+r21.2 修复了「掉线监控 → 添加账号」中点击输入框却无法打字的问题。升级前请先退出桌宠并[备份个人配置](docs/windows-exe.md#接入和更新)。已安装 v0.11.2 桥接插件的用户无需重装插件。
 
 | 你想做什么 | 在 Releases 下载 |
 | --- | --- |
-| 在 Windows x64 上用小克 | **`Xiaoke-r21.1-Windows-x64.zip`**，内含插件 ZIP，无需安装 Python |
-| 只安装或升级 AstrBot 桥接插件 | `astrbot_plugin_claude_pet-v0.11.2.zip`，上传给 AstrBot |
-| 阅读、修改代码或自己构建 | `Xiaoke-r21.1-Source.zip`，见[源码启动与构建](docs/windows-exe.md#从源码启动) |
+| 在 Windows x64 上用小克 | **`Xiaoke-r21.2-Windows-x64.zip`**，内含插件 ZIP，无需安装 Python |
+| 只安装或升级 AstrBot 桥接插件 | [`astrbot_plugin_claude_pet-v0.11.2.zip`](https://github.com/AAcCat/xiaoke-desktop-pet/releases/download/r21.2/astrbot_plugin_claude_pet-v0.11.2.zip)，上传给 AstrBot |
+| 阅读、修改代码或自己构建 | [`Xiaoke-r21.2-Source.zip`](https://github.com/AAcCat/xiaoke-desktop-pet/releases/download/r21.2/Xiaoke-r21.2-Source.zip)，见[源码启动与构建](docs/windows-exe.md#从源码启动) |
 
 ## 第一次运行
 

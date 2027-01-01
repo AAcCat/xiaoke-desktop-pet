@@ -77,6 +77,56 @@ class DisplayScaleTest(unittest.TestCase):
         self.assertEqual(len(faces), 3)
 
 
+@unittest.skipUnless(desktop.WINDOWS, "requires Windows Tk")
+class MonitorInputTest(unittest.TestCase):
+    def test_account_form_recovers_keyboard_after_focus_loss(self):
+        import ctypes as ct
+        from ctypes import wintypes as wt
+
+        win = desktop.win32
+        get_focus = win.bind(win.user32, "GetFocus", wt.HWND)
+        set_focus = win.bind(win.user32, "SetFocus", wt.HWND, wt.HWND)
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.overrideredirect(True)
+        root.attributes("-alpha", 0)
+        root.update()
+        win.disable_activation(root)
+        self.enterContext(patch.object(ui_panels, "reduced_motion", return_value=True))
+        self.enterContext(patch.object(ui_panels.Panel, "attributes",
+                                      lambda d, *args: tk.Toplevel.attributes(d, "-alpha", 0)))
+        service = SimpleNamespace(config=Config(enabled=False), run=None, error="")
+        service.save = lambda config: setattr(service, "config", config)
+        panel = monitor.MonitorPanel(root, service)
+        self.addCleanup(panel.close)
+
+        def type_account(form):
+            root.update()
+            self.assertIs(root.grab_current(), form)
+            fields = [w for w in form.sheet.winfo_children() if isinstance(w, tk.Entry)]
+            self.assertEqual(len(fields), 4)
+            self.assertIs(root.focus_get(), fields[0])
+            for field, value in zip(fields, ("demo", "3000", "test", "123456")):
+                # The user can switch away to copy an HTTP token or port.
+                set_focus(None)
+                root.update()
+                field.event_generate("<ButtonPress-1>", x=5, y=5)
+                field.event_generate("<ButtonRelease-1>", x=5, y=5)
+                root.update()
+                self.assertEqual(win.get_ancestor(get_focus(), win.GA_ROOT), win.window_handle(form))
+                self.assertIs(root.focus_get(), field)
+                for char in value:
+                    form.event_generate("<KeyPress>", keysym=char)
+                self.assertEqual(field.get(), value)
+            self.assertEqual(fields[2]["show"], "*")
+            SurfaceTest.click(form, "添加账号")
+
+        with patch.object(ui_panels.Form, "wait_window", type_account):
+            panel.add_account()
+        self.assertEqual(service.config.sources, (Source("demo", 3000, "test", "123456"),))
+        self.assertIsNone(root.grab_current())
+
+
 class SurfaceTest(unittest.TestCase):
     def setUp(self):
         self.root = root = tk.Tk()

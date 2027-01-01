@@ -1,8 +1,10 @@
-# Windows x64 便携版 · r21.1
+# Windows x64 便携版 · r21.2
 
 完整解压到有写权限的固定目录，双击 **Xiaoke.exe**。可在桌面创建快捷方式。请保留整个 Xiaoke 目录，内含图像、运行库和命令行助手。桌宠本身无需另装 Python。QQ 模式仍需单独配置 AstrBot、桥接插件和 NapCat。
 
 ## 接入和更新
+
+从 r21.1 升级时，请先退出小克，备份旧目录，再完整解压 `Xiaoke-r21.2-Windows-x64.zip`。按下方说明迁移个人配置。原有掉线监控账号可以沿用。升级后，右键打开「掉线监控 → 添加账号」，点击账号名称、端口、HTTP Token 或机器人 QQ 输入框即可填写。已安装的 v0.11.2 桥接插件无需重装。
 
 - 启动前可在便携版目录打开 PowerShell，执行 `.\XiaokeAgent.exe --self-test`。它在临时目录检查界面、图片解析和接入命令，不会向真实会话发消息。出现 OK 后再双击 `Xiaoke.exe`。
 - 想先看效果，可在解压目录运行 `.\Xiaoke.exe --preview`，不会启动真实接收器。
@@ -13,7 +15,7 @@
 
 ## 从源码启动
 
-下表只适用于 `Xiaoke-r21.1-Source.zip` 解压后含 `desktop.py` 的目录。便携版用户请用[首页的 EXE 命令](../README.md)。源码版需安装带 Tk 的 Python，推荐使用下方已验证的 3.11 环境。可用 `py -3.11 -m tkinter` 检查 Tk 是否正常。
+下表只适用于 `Xiaoke-r21.2-Source.zip` 解压后含 `desktop.py` 的目录。便携版用户请用[首页的 EXE 命令](../README.md)。源码版需安装带 Tk 的 Python，推荐使用下方已验证的 3.11 环境。可用 `py -3.11 -m tkinter` 检查 Tk 是否正常。
 
 | 要做的事 | 双击源码中的脚本 | 已装 Pillow 的 Python 3.11 也可直接运行 |
 | --- | --- | --- |

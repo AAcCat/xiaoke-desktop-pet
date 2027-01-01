@@ -140,6 +140,12 @@ class Panel(tk.Toplevel):
         self.window(field, 24+width/2-(15 if secret else 0), y+34, width-(50 if secret else 20), 27)
         field.bind("<FocusIn>", lambda _: self.sheet.itemconfigure(edge, outline=ui.ORANGE))
         field.bind("<FocusOut>", lambda _: self.sheet.itemconfigure(edge, outline="#E8B880"))
+        if sys.platform == "win32":
+            def focus_field(_):
+                if field["state"] == "normal":
+                    field.focus_force()
+            field.bind("<Button-1>", focus_field, add="+")
+            self.sheet.tag_bind(edge, "<Button-1>", focus_field)
         if secret:
             self.button(width+4, y+34, "", lambda: field.configure(show="" if field["show"] else "*"),
                         28, "plain", icon="eye", height=26, background=ui.FIELD)
@@ -159,6 +165,11 @@ class Panel(tk.Toplevel):
 
     def present(self, focus=None):
         x0, y0, x1, y1 = self.area
+        if sys.platform == "win32" and isinstance(focus, tk.Entry):
+            # Tk 8.6 makes an override-redirect transient a WS_CHILD on Windows.
+            # It cannot regain native keyboard focus from the non-activating pet.
+            # Keep the Tk parent, centering and modal grab, but use a popup HWND.
+            self.transient("")
         self.deiconify()
         self.update_idletasks()
         owner = self.master if isinstance(self.master, Panel) and self.master.winfo_viewable() else None
